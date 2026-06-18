@@ -1,0 +1,40 @@
+name: screening_env
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  # Python runtime
+  - python=3.10
+
+  # Scientific computing
+  - numpy>=1.24
+  - scipy>=1.10
+  - pandas>=1.5
+  - matplotlib>=3.7
+
+  # Cheminformatics
+  - rdkit>=2022.09
+
+  # Database
+  - sqlite  # ships with Python's stdlib; listed for clarity
+
+  # Notebook support (optional – remove if running headless only)
+  - jupyterlab>=4.0
+  - ipykernel
+
+  # Progress bars
+  - tqdm
+
+  # Excel parsing (for AM1.5G spectrum)
+  - openpyxl
+  - xlrd
+
+  # pip-only packages
+  - pip
+  - pip:
+      - cairosvg        # SVG → PNG figure export (optional)
+      - rispy           # RIS reference validation (optional)
+
+# --- How to use ---
+# conda env create -f environment.yml
+# conda activate screening_env
